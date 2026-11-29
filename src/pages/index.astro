@@ -108,12 +108,12 @@ const environmentTools: ToolSeed[] = [
       "Desktop workspace for running and organizing multiple AI coding agents in parallel.",
   },
   {
-    name: "Superset",
-    url: "https://superset.sh",
-    domain: "superset.sh",
-    githubStarsUrl: "https://github.com/superset-sh/superset",
+    name: "Paradev",
+    url: "https://paradev.com",
+    domain: "paradev.com",
+    githubStarsUrl: "https://github.com/ParadevAI/Paradev",
     description:
-      "Launch and manage many parallel coding agents on your own machine.",
+      "Open-source desktop ADE for running parallel CLI agents in isolated Git worktrees (formerly Superset).",
   },
   githubComTool({
     name: "vibe-kanban",
@@ -183,6 +183,76 @@ const environmentTools: ToolSeed[] = [
     description:
       "Agent development environment for building with parallel AI coding workflows.",
   }),
+  {
+    name: "bb",
+    url: "https://getbb.app/",
+    domain: "getbb.app",
+    githubStarsUrl: "https://github.com/get-bb/bb",
+    description:
+      "Open-source agentic IDE that orchestrates coding agents and can extend itself with plugins or prompts.",
+  },
+  {
+    name: "Orca",
+    url: "https://orca.dev/",
+    domain: "orca.dev",
+    githubStarsUrl: "https://github.com/stablyai/orca",
+    description:
+      "Open-source ADE for running fleets of CLI coding agents in parallel worktrees, locally or remote.",
+  },
+  {
+    name: "Paseo",
+    url: "https://paseo.sh/",
+    domain: "paseo.sh",
+    githubStarsUrl: "https://github.com/getpaseo/paseo",
+    description:
+      "Self-hosted ADE daemon for parallel agents across desktop, mobile, web, and CLI clients.",
+  },
+  {
+    name: "Synara",
+    url: "https://www.trysynara.com/",
+    domain: "trysynara.com",
+    githubStarsUrl: "https://github.com/Emanuele-web04/synara",
+    description:
+      "Local-first desktop workspace for coding-agent threads, handoffs, worktrees, and review.",
+  },
+  {
+    name: "MonoCode",
+    url: "https://www.usemono.dev/",
+    domain: "usemono.dev",
+    githubStarsUrl: "https://github.com/hardbeat920/monocode",
+    description:
+      "Desktop GUI for tabbed coding-agent sessions with Git worktrees and in-app diff review.",
+  },
+  {
+    name: "Zeron",
+    url: "https://zeron.sh/",
+    domain: "zeron.sh",
+    githubStarsUrl: "https://github.com/zeronsh/zeron",
+    description:
+      "Native open-source control plane for coding agents with optional multi-device sync.",
+  },
+  {
+    name: "Hoplite",
+    url: "https://hoplite.sh/",
+    domain: "hoplite.sh",
+    description:
+      "Cloud-first coding agents that complete tasks in isolated sandboxes and open pull requests.",
+  },
+  {
+    name: "Traycer",
+    url: "https://traycer.ai/",
+    domain: "traycer.ai",
+    githubStarsUrl: "https://github.com/TraycerAI/traycer",
+    description:
+      "Desktop ADE for parallel coding agents with shared specs, tickets, reviews, and mobile apps.",
+  },
+  {
+    name: "super.engineering",
+    url: "https://super.engineering/",
+    domain: "super.engineering",
+    description:
+      "Native Rust agent control plane for parallel CLI agents in worktrees with diff-first review.",
+  },
 ]
 
 const sandboxTools: ToolSeed[] = [
@@ -690,7 +760,68 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
         </div>
       </header>
 
-      <div class="min-w-0">
+      <div class="min-w-0 space-y-8">
+        <section
+          aria-labelledby="ade-map-heading"
+          class="border border-zinc-800 bg-zinc-950/30"
+        >
+          <div class="space-y-3 border-b border-zinc-800 px-4 py-4 sm:px-5 sm:py-5">
+            <p class="text-[0.65rem] tracking-[0.28em] text-zinc-500 uppercase">
+              Landscape
+            </p>
+            <h2
+              id="ade-map-heading"
+              class="text-lg font-medium tracking-tight text-zinc-50 sm:text-xl"
+            >
+              Current state of ADEs
+            </h2>
+            <p class="max-w-2xl text-sm leading-relaxed text-zinc-400">
+              A snapshot of where agent development environments sit today —
+              popularity vs polish, open source vs closed, plus a few cloud-first
+              picks.
+            </p>
+          </div>
+          <figure class="px-4 py-4 sm:px-5 sm:py-5">
+            <a
+              href="https://x.com/zqkrq/status/2127104211083223334"
+              target="_blank"
+              rel="noreferrer"
+              class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            >
+              <img
+                src="/ades-mapped.jpg"
+                alt="ADEs mapped: popular vs slept on, still cooking vs goated, with open source, closed source, and cloud-first markers"
+                width="1071"
+                height="803"
+                loading="lazy"
+                class="h-auto w-full border border-zinc-800 bg-black"
+              />
+            </a>
+            <figcaption class="mt-3 text-xs leading-relaxed text-zinc-500">
+              Map by
+              <a
+                href="https://x.com/zqkrq/status/2127104211083223334"
+                target="_blank"
+                rel="noreferrer"
+                class="border-b border-zinc-600 text-zinc-300 transition-colors hover:border-zinc-400 hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+              >
+                @zqkrq
+              </a>
+              <span class="mx-1 text-zinc-700" aria-hidden="true">·</span>
+              shared via
+              <a
+                href="https://x.com/hazem_samak101/status/2127106158485741931"
+                target="_blank"
+                rel="noreferrer"
+                class="border-b border-zinc-600 text-zinc-300 transition-colors hover:border-zinc-400 hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+              >
+                @hazem_samak101
+              </a>
+              on X.
+            </figcaption>
+          </figure>
+        </section>
+
         <section
           data-view-panel="list"
           aria-label="Tools list view"
