@@ -111,12 +111,6 @@ const environmentTools: ToolSeed[] = [
     description:
       "Open-source desktop ADE for running parallel CLI agents in isolated Git worktrees (formerly Superset).",
   },
-  githubComTool({
-    name: "vibe-kanban",
-    url: "https://github.com/BloopAI/vibe-kanban",
-    description:
-      "Kanban board for planning and tracking vibe-coding tasks with AI agents.",
-  }),
   {
     name: "dmux",
     url: "https://dmux.ai",
@@ -258,7 +252,6 @@ const sandboxTools: ToolSeed[] = [
     name: "Daytona",
     url: "https://www.daytona.io/",
     domain: "daytona.io",
-    githubStarsUrl: "https://github.com/daytonaio/daytona",
     description:
       "Platform for creating secure, reproducible development sandboxes.",
   },
@@ -304,14 +297,6 @@ const sandboxTools: ToolSeed[] = [
 ]
 
 const cliTuiTools: ToolSeed[] = [
-  {
-    name: "Aider",
-    url: "https://aider.chat/",
-    domain: "aider.chat",
-    githubStarsUrl: "https://github.com/Aider-AI/aider",
-    description:
-      "Open source AI pair programmer that edits code directly in your repo.",
-  },
   {
     name: "Amp",
     url: "https://ampcode.com/",
@@ -374,9 +359,9 @@ const cliTuiTools: ToolSeed[] = [
   },
   {
     name: "Pi Agent",
-    url: "https://shittycodingagent.ai/",
-    domain: "shittycodingagent.ai",
-    githubStarsUrl: "https://github.com/badlogic/pi-mono",
+    url: "https://pi.dev/",
+    domain: "pi.dev",
+    githubStarsUrl: "https://github.com/earendil-works/pi",
     description:
       "Terminal-native AI coding agent for command-line development workflows.",
   },
@@ -442,13 +427,15 @@ const agentsSdkTools: ToolSeed[] = [
       "Model-driven SDK for composing tools, memory, and agent loops.",
     languages: ["Python", "TypeScript"],
   },
-  githubComTool({
+  {
     name: "Pi (SDK)",
-    url: "https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent#programmatic-usage",
+    url: "https://docs.pi.dev/latest/sdk",
+    domain: "pi.dev",
+    githubStarsUrl: "https://github.com/earendil-works/pi",
     description:
       "Programmatic interface for embedding the Pi coding agent in apps.",
     languages: ["TypeScript", "JavaScript"],
-  }),
+  },
   {
     name: "OpenCode SDK",
     url: "https://opencode.ai/docs/sdk/",
@@ -618,6 +605,16 @@ const graveyardTools: ToolSeed[] = [
     status: "Discontinued · GitHub repository and acepe.dev are offline (2026).",
   }),
   {
+    name: "Aider",
+    url: "https://aider.chat/",
+    domain: "aider.chat",
+    description:
+      "Open source AI pair programmer that edits code directly in your repo.",
+    formerCategory: "cli-tui",
+    status:
+      "Inactive · No commits on main since May 2026 and no releases since February 2026.",
+  },
+  {
     name: "Conare",
     url: "https://conare.ai/about",
     domain: "conare.ai",
@@ -645,6 +642,16 @@ const graveyardTools: ToolSeed[] = [
     formerCategory: "sandboxes",
     status:
       "Shut down · Services wound down; customer support ended November 13, 2026.",
+  },
+  {
+    name: "vibe-kanban",
+    url: "https://www.vibekanban.com/blog/shutdown",
+    domain: "vibekanban.com",
+    description:
+      "Kanban board for planning and tracking vibe-coding tasks with AI agents.",
+    formerCategory: "environment",
+    status:
+      "Sunsetting · Bloop shut down on April 10, 2026 and ended hosted services.",
   },
 ]
 
@@ -989,8 +996,8 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
             Graveyard
           </h2>
           <p class="mt-0.5 text-xs text-zinc-500">
-            Previously listed tools that have shut down, been retired, or gone
-            offline.
+            Previously listed tools that have shut down, been retired, gone
+            inactive, or gone offline.
           </p>
         </section>
 
