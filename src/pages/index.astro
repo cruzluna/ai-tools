@@ -675,7 +675,7 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
     >
       <header class="min-w-0 lg:sticky lg:top-10 lg:self-start">
         <div class="lg:pb-0">
-          <div class="mb-5 space-y-4 border-b border-zinc-900 pb-5 sm:mb-6 sm:space-y-5 lg:mb-10 lg:space-y-6 lg:border-b-0 lg:pb-0">
+          <div class="mb-3 space-y-4 sm:mb-4 sm:space-y-5 lg:mb-10 lg:space-y-6">
             <div class="space-y-3 lg:space-y-4">
               <div class="flex items-start justify-between gap-4">
                 <p class="text-[0.65rem] tracking-[0.28em] text-zinc-500 uppercase">
@@ -708,15 +708,39 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
             </div>
 
             <div
-              class="flex items-baseline gap-2 border-y border-zinc-800 py-3 text-xs text-zinc-500 lg:py-3.5"
+              class="flex items-center justify-between gap-3 border-y border-zinc-800 py-3 text-xs text-zinc-500 lg:py-3.5"
             >
-              <p class="shrink-0 tracking-[0.18em] uppercase">Listed</p>
-              <p
-                data-tools-count
-                class="min-w-0 truncate text-base leading-none font-medium tracking-tight text-zinc-100 tabular-nums"
+              <div class="flex min-w-0 items-baseline gap-2">
+                <p class="shrink-0 tracking-[0.18em] uppercase">Listed</p>
+                <p
+                  data-tools-count
+                  class="min-w-0 truncate text-base leading-none font-medium tracking-tight text-zinc-100 tabular-nums"
+                >
+                  {initialVisibleCount} tools
+                </p>
+              </div>
+              <button
+                type="button"
+                data-map-open
+                class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-zinc-800 px-2.5 py-1 text-[0.65rem] tracking-[0.16em] text-zinc-300 uppercase transition-colors hover:border-zinc-500 hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
               >
-                {initialVisibleCount} tools
-              </p>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  class="size-3 text-zinc-400"
+                >
+                  <path
+                    d="M8 2v12M2 8h12"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                  />
+                  <circle cx="5" cy="5" r="1.25" fill="currentColor" />
+                  <circle cx="11.5" cy="4.5" r="1.25" fill="currentColor" />
+                  <circle cx="11" cy="11.5" r="1.25" fill="currentColor" />
+                </svg>
+                <span>ADE Map</span>
+              </button>
             </div>
           </div>
 
@@ -760,56 +784,70 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
         </div>
       </header>
 
-      <div class="min-w-0 space-y-8">
+      <div class="min-w-0">
         <section
+          data-ade-map-banner
           aria-labelledby="ade-map-heading"
-          class="border border-zinc-800 bg-zinc-950/30"
+          class:list={[
+            "mb-4 border border-zinc-800 bg-zinc-950/30",
+            { hidden: initialFilter !== "environment" },
+          ]}
         >
-          <div class="space-y-3 border-b border-zinc-800 px-4 py-4 sm:px-5 sm:py-5">
-            <p class="text-[0.65rem] tracking-[0.28em] text-zinc-500 uppercase">
-              Landscape
-            </p>
-            <h2
-              id="ade-map-heading"
-              class="text-lg font-medium tracking-tight text-zinc-50 sm:text-xl"
-            >
-              Current state of ADEs
-            </h2>
-            <p class="max-w-2xl text-sm leading-relaxed text-zinc-400">
-              A snapshot of where agent development environments sit today —
-              popularity vs polish, open source vs closed, plus a few cloud-first
-              picks.
-            </p>
-          </div>
-          <figure class="px-4 py-4 sm:px-5 sm:py-5">
-            <a
-              href="https://x.com/zqkrq/status/2127104211083223334"
-              target="_blank"
-              rel="noreferrer"
-              class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-            >
-              <img
-                src="/ades-mapped.jpg"
-                alt="ADEs mapped: popular vs slept on, still cooking vs goated, with open source, closed source, and cloud-first markers"
-                width="1071"
-                height="803"
-                loading="lazy"
-                class="h-auto w-full border border-zinc-800 bg-black"
-              />
-            </a>
-            <figcaption class="mt-3 text-xs leading-relaxed text-zinc-500">
-              Map by
-              <a
-                href="https://x.com/zqkrq/status/2127104211083223334"
-                target="_blank"
-                rel="noreferrer"
-                class="border-b border-zinc-600 text-zinc-300 transition-colors hover:border-zinc-400 hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-5 sm:py-3.5"
+          >
+            <div class="flex min-w-0 items-center gap-3.5">
+              <button
+                type="button"
+                data-map-open
+                aria-label="Open full ADE landscape map"
+                class="group relative shrink-0 cursor-pointer overflow-hidden border border-zinc-800 bg-white transition-colors hover:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
               >
-                @zqkrq
-              </a>
-              on X.
-            </figcaption>
-          </figure>
+                <img
+                  src="/ades-mapped.jpg"
+                  alt="ADEs mapped quadrant chart preview"
+                  width="1071"
+                  height="803"
+                  loading="lazy"
+                  class="block h-12 w-16 object-cover grayscale transition-[filter] duration-150 group-hover:grayscale-0 sm:h-14 sm:w-20"
+                />
+              </button>
+              <div class="min-w-0 space-y-0.5">
+                <p
+                  class="text-[0.65rem] tracking-[0.22em] text-zinc-500 uppercase"
+                >
+                  Current State
+                </p>
+                <h2
+                  id="ade-map-heading"
+                  class="truncate text-sm font-medium tracking-tight text-zinc-100 sm:text-[0.9375rem]"
+                >
+                  ADEs, mapped
+                </h2>
+                <p class="text-xs text-zinc-500">
+                  Map by
+                  <a
+                    href="https://x.com/zqkrq/status/2127104211083223334"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="border-b border-zinc-700 text-zinc-300 transition-colors hover:border-zinc-400 hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+                  >
+                    @zqkrq
+                  </a>
+                  on X
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-map-open
+              class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 border border-zinc-700 px-3 py-1.5 text-xs tracking-wide text-zinc-200 uppercase transition-colors hover:border-zinc-400 hover:text-white focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+            >
+              <span>View map</span>
+              <span aria-hidden="true">⤢</span>
+            </button>
+          </div>
         </section>
 
         <section
@@ -915,9 +953,81 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
       </div>
     </div>
 
+    <dialog
+      data-map-dialog
+      aria-labelledby="ade-map-dialog-title"
+      class="fixed inset-0 m-auto max-h-[calc(100svh-2rem)] w-[calc(100vw-2rem)] max-w-4xl overflow-hidden border border-zinc-800 bg-black p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-xs"
+    >
+      <div class="flex max-h-[calc(100svh-2rem)] flex-col overscroll-contain">
+        <div
+          class="flex items-center justify-between gap-4 border-b border-zinc-800 px-4 py-3 sm:px-5"
+        >
+          <div class="min-w-0">
+            <p
+              class="text-[0.65rem] tracking-[0.24em] text-zinc-500 uppercase"
+            >
+              Current State
+            </p>
+            <h2
+              id="ade-map-dialog-title"
+              class="truncate text-sm font-medium tracking-tight text-zinc-100 sm:text-base"
+            >
+              ADEs, mapped
+            </h2>
+          </div>
+          <button
+            type="button"
+            data-map-close
+            aria-label="Close ADE map"
+            class="shrink-0 cursor-pointer border border-zinc-800 px-2.5 py-1 text-xs tracking-wide text-zinc-300 uppercase transition-colors hover:border-zinc-500 hover:text-white focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+          >
+            Close
+          </button>
+        </div>
+
+        <div class="overflow-auto bg-zinc-950 p-3 sm:p-5">
+          <img
+            src="/ades-mapped.jpg"
+            alt="ADEs mapped: popular vs slept on, still cooking vs goated, with open source, closed source, and cloud-first markers"
+            width="1071"
+            height="803"
+            loading="lazy"
+            class="mx-auto h-auto max-h-[70svh] w-auto max-w-full border border-zinc-800 bg-white"
+          />
+        </div>
+
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-500 sm:px-5"
+        >
+          <p>
+            Popularity vs polish — map by
+            <a
+              href="https://x.com/zqkrq/status/2127104211083223334"
+              target="_blank"
+              rel="noreferrer"
+              class="border-b border-zinc-600 text-zinc-300 transition-colors hover:border-zinc-400 hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+            >
+              @zqkrq
+            </a>
+            on X.
+          </p>
+          <a
+            href="https://x.com/zqkrq/status/2127104211083223334"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-none"
+          >
+            <span>Original post</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+
     <script>
       const controlsRoot = document.querySelector("[data-controls-root]")
       const listPanel = document.querySelector('[data-view-panel="list"]')
+      const adeMapBanner = document.querySelector("[data-ade-map-banner]")
 
       if (controlsRoot && listPanel) {
         const filterPathById = JSON.parse(
@@ -992,6 +1102,10 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
             label.textContent = `${visibleCount} tools`
           }
 
+          if (adeMapBanner) {
+            adeMapBanner.classList.toggle("hidden", filter !== "environment")
+          }
+
           applyFilterLinkState(filterLinks, filter)
         }
 
@@ -1043,6 +1157,30 @@ const newIssueUrl = `https://github.com/cruzluna/ai-tools/issues/new?title=${enc
         window.addEventListener("popstate", () => {
           const popFilter = getFilterFromPathname(window.location.pathname)
           applyFilter(isKnownFilter(popFilter) ? popFilter : "all")
+        })
+      }
+
+      const mapDialog = document.querySelector("[data-map-dialog]")
+      if (mapDialog instanceof HTMLDialogElement) {
+        const openTriggers = document.querySelectorAll("[data-map-open]")
+        const closeTrigger = mapDialog.querySelector("[data-map-close]")
+
+        for (const trigger of openTriggers) {
+          trigger.addEventListener("click", () => {
+            if (!mapDialog.open) {
+              mapDialog.showModal()
+            }
+          })
+        }
+
+        closeTrigger?.addEventListener("click", () => {
+          mapDialog.close()
+        })
+
+        mapDialog.addEventListener("click", (event) => {
+          if (event.target === mapDialog) {
+            mapDialog.close()
+          }
         })
       }
     </script>
