@@ -2,10 +2,11 @@
 import "@/styles/global.css"
 
 const {
-  title = "AI Tools",
-  description = "Minimal index of AI agent development environments.",
-  ogImage = "/og-image.png",
+  title = "AI Coding & Agent Tools — ade.codes",
+  description = "Compact directory of AI dev tools across ADEs, sandboxes, CLIs, agent SDKs, and autonomous agents.",
+  ogImage = "/og/default.png",
   ogImageAlt,
+  canonicalPath,
 } = Astro.props
 
 // X/Twitter requires absolute URLs for og:image - use site config or request origin
@@ -19,6 +20,12 @@ const absoluteOgImage =
     : baseOrigin
       ? new URL(ogImage, baseOrigin).toString()
       : ogImage
+const rawPath = canonicalPath ?? Astro.url.pathname
+const normalizedPath =
+  rawPath !== "/" && rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath
+const canonicalUrl = baseOrigin
+  ? new URL(normalizedPath, baseOrigin).toString()
+  : ""
 const imageAlt = ogImageAlt ?? title
 ---
 
@@ -29,8 +36,11 @@ const imageAlt = ogImageAlt ?? title
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ade.codes" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={absoluteOgImage} />
@@ -38,6 +48,7 @@ const imageAlt = ogImageAlt ?? title
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
