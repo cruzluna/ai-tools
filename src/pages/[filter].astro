@@ -1,17 +1,13 @@
 ---
+import { allFilterIds } from "@/data/tools"
 import IndexPage from "@/pages/index.astro"
 
 export function getStaticPaths() {
-  return [
-    "environment",
-    "sandboxes",
-    "cli-tui",
-    "agents-sdk",
-    "autonomous-agents",
-    "graveyard",
-  ].map((filter) => ({
-    params: { filter },
-  }))
+  return allFilterIds
+    .filter((filter) => filter !== "all")
+    .map((filter) => ({
+      params: { filter },
+    }))
 }
 ---
 
